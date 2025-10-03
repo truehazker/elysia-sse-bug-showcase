@@ -12,7 +12,7 @@ type message = typeof message.static
 
 const app = new Elysia()
   .use(openapi())
-  .get('/sse', async function* (): AsyncGenerator<message> {
+  .get('/sse', async function* (): AsyncGenerator<message> { // <-- Here's the problem
     yield sse({
       event: 'message',
       data: {
@@ -22,7 +22,7 @@ const app = new Elysia()
     })
   }, {
     response: {
-      200: message,
+      200: message, // <-- If I remove this, the error goes away, but I have no openapi documentation for this endpoint
     },
   }
 )
